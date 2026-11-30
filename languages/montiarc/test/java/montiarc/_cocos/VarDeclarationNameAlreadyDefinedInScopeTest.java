@@ -102,6 +102,12 @@ class VarDeclarationNameAlreadyDefinedInScopeTest extends MontiArcTestBase {
         DUPLICATE_VAR_IN_SCOPE),
       // local variable shadowed by a same-named variable in a nested block
       arg("component InvalidComp8 { automaton { initial state S; S -> S / { int i = 1; { int i = 0; } } } }",
+        DUPLICATE_VAR_IN_SCOPE),
+      // field name shadowed in one transition and referenced in another transition
+      arg("component InvalidComp9 { int i = 0; automaton { initial state S; S -> S / { int i = 1; } S -> S / { i = 1; } } }",
+        DUPLICATE_VAR_IN_SCOPE),
+      // field referenced before it is shadowed by a local variable in the same transition
+      arg("component InvalidComp10 { int i = 0; automaton { initial state S; S -> S / { i = 1; int i = 1; } } }",
         DUPLICATE_VAR_IN_SCOPE)
     );
   }
