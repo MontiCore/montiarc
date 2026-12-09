@@ -67,7 +67,9 @@ class AtomicMaxOneBehaviorTest extends MontiArcTestBase {
       arg("component ValidComp3 { component Inner { automaton { } } }"),
       arg("component ValidComp4 { component Inner1 { automaton { } } component Inner2 { automaton { } } }"),
       arg("component ValidComp5 { compute { } }"),
-      arg("component ValidComp6 { component Inner { compute { } } automaton { } }")
+      arg("component ValidComp6 { component Inner { compute { } } automaton { } }"),
+      arg("component ValidComp7 { pre: true; post: true; compute { } }"),
+      arg("component ValidComp8 { pre: true; post: true; automaton { } }")
     );
   }
 

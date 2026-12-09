@@ -3,12 +3,15 @@ package montiarc._cocos;
 
 import arcprepost._cocos.PrePostIsBoolean;
 import com.google.common.base.Preconditions;
+import de.monticore.class2mc.OOClass2MCResolver;
 import de.se_rwth.commons.logging.Log;
+import montiarc.MontiArcMill;
 import montiarc.MontiArcTestBase;
 import montiarc._ast.ASTMACompilationUnit;
 import montiarc.util.Error;
 import org.codehaus.commons.nullanalysis.NotNull;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -22,6 +25,12 @@ import static org.assertj.core.api.Assertions.assertThat;
  * The class under test is {@link PrePostIsBoolean}.
  */
 class PrePostIsBooleanTest extends MontiArcTestBase {
+
+  @BeforeEach
+  void initCollectionTypes() {
+    MontiArcMill.globalScope().addAdaptedTypeSymbolResolver(new OOClass2MCResolver());
+    MontiArcMill.globalScope().addAdaptedOOTypeSymbolResolver(new OOClass2MCResolver());
+  }
 
   @ParameterizedTest
   @ValueSource(strings = {
@@ -54,6 +63,30 @@ class PrePostIsBooleanTest extends MontiArcTestBase {
         post: a == b;
       }
    """,
+    // OCL implication and equivalence
+    """
+      component ValidComp5 {
+        port in int a;
+        port in int b;
+        pre: a > 0 implies b > 0;
+        post: (a == b) <=> (b == a);
+      }
+    """,
+    // OCL conditional and local let binding
+    """
+      component ValidComp6 {
+        port in int value;
+        pre: let int limit = 10 in value <= limit;
+        post: if value >= 0 then true else false;
+      }
+    """,
+    // OCL quantifiers over a finite collection
+    """
+      component ValidComp7 {
+        pre: forall int x in {1, 2, 3}: x > 0;
+        post: exists int x in {1, 2, 3}: x == 2;
+      }
+    """,
   })
   void shouldNotReportError(@NotNull String model) {
     Preconditions.checkNotNull(model);
@@ -140,6 +173,14 @@ class PrePostIsBooleanTest extends MontiArcTestBase {
         }
        """,
         CONDITION_EXPRESSION_WRONG_TYPE,
+        CONDITION_EXPRESSION_WRONG_TYPE
+      ),
+      // an OCL conditional is invalid if one possible result is not boolean
+      arg("""
+        component InvalidComp6 {
+          post: if true then true else 1;
+        }
+        """,
         CONDITION_EXPRESSION_WRONG_TYPE
       )
     );

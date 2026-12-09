@@ -19,6 +19,7 @@ dependencies {
   grammar(project(":languages:ucd"))
 
   implementation(seLibs.mc.c2mc)
+  implementation(seLibs.mc.ocl)
   implementation(libs.guava)
   implementation(libs.janino)
   implementation(libs.z3)

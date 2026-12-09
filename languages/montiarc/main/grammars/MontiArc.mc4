@@ -37,6 +37,7 @@ grammar MontiArc extends
             de.monticore.statements.MCCommonStatements,
             de.monticore.statements.MCVarDeclarationStatements,
             de.monticore.SCDoActions,
+            de.monticore.ocl.OCLExpressions,
             de.monticore.ocl.SetExpressions,
             ArcCompute,
             ArcAutomaton,
@@ -46,6 +47,9 @@ grammar MontiArc extends
             ArcAGs,
             ArcPrePost,
             ArcUCD {
+
+  nokeyword "typeif", "instanceof", "then", "else", "if", "implies",
+            "forall", "exists", "any", "let", "in", "iterate";
 
   /** ASTMACompilationUnit represents the entire content of a MontiArc model
    * @attribute package The package declaration of the component model

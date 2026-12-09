@@ -8,6 +8,8 @@ import arcbasis._symboltable.ArcBasisScopesGenitorP2;
 import com.google.common.base.Preconditions;
 import de.monticore.statements.mccommonstatements._symboltable.MCCommonStatementsSymTabCompletion;
 import de.monticore.statements.mcvardeclarationstatements._symboltable.MCVarDeclarationStatementsSymTabCompletion;
+import de.monticore.ocl.oclexpressions.symboltable.OCLExpressionsSymbolTableCompleter;
+import de.monticore.ocl.setexpressions.symboltable.SetExpressionsSymbolTableCompleter;
 import montiarc.MontiArcMill;
 import montiarc._ast.ASTMACompilationUnit;
 import montiarc._visitor.MontiArcTraverser;
@@ -35,6 +37,8 @@ public class MontiArcScopesGenitorP2Delegator {
     this.initArcBasis();
     this.initMCCommonStatements();
     this.initMCVarDeclarationStatements();
+    this.initOCLExpressions();
+    this.initSetExpressions();
     this.initArcAG();
   }
 
@@ -58,6 +62,18 @@ public class MontiArcScopesGenitorP2Delegator {
 
   protected void initMCVarDeclarationStatements() {
     this.getTraverser().add4MCVarDeclarationStatements(new MCVarDeclarationStatementsSymTabCompletion());
+  }
+
+  protected void initOCLExpressions() {
+    OCLExpressionsSymbolTableCompleter completer = new OCLExpressionsSymbolTableCompleter();
+    this.getTraverser().add4OCLExpressions(completer);
+    this.getTraverser().setOCLExpressionsHandler(completer);
+  }
+
+  protected void initSetExpressions() {
+    SetExpressionsSymbolTableCompleter completer = new SetExpressionsSymbolTableCompleter();
+    this.getTraverser().add4SetExpressions(completer);
+    this.getTraverser().setSetExpressionsHandler(completer);
   }
 
   public void createFromAST(@NotNull ASTMACompilationUnit rootNode) {

@@ -161,6 +161,8 @@ public class MontiArcCoCos {
     checker.addCoCo(new ParameterDefaultValueSideEffectFree());
     checker.addCoCo(new ConstraintSideEffectFree());
     checker.addCoCo(new VarIfSideEffectFree());
+    checker.addCoCo(new ArcPrePostConditionsAreSideEffectFree());
+    ArcPrePostOCLExpressionsAreScoped.registerWith(checker);
 
     return checker;
   }
@@ -418,6 +420,8 @@ public class MontiArcCoCos {
       checker.addCoCo(new PrePostIsBoolean());
       checker.addCoCo(new TriggerPortExists());
     }
+    ArcPrePostPreStateIsSupported.registerWith(checker);
+    checker.addCoCo(new ArcPrePostPreConditionDoesNotReferenceOutputPorts());
 
     return checker;
   }

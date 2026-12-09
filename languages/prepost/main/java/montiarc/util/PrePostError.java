@@ -10,7 +10,11 @@ package montiarc.util;
 public enum PrePostError implements Error {
   CONDITION_EXPRESSION_WRONG_TYPE("0xC1600", "Incompatible types for %s: '%s' cannot be converted to 'boolean'."),
   TRIGGER_MISSING_PORT("0xC1601", "Cannot resolve Port '%s'."),
-  TRIGGER_NOT_AN_IN_PORT("0xC1602", "Direction mismatch, trigger '%s' is not an incoming port.");
+  TRIGGER_NOT_AN_IN_PORT("0xC1602", "Direction mismatch, trigger '%s' is not an incoming port."),
+  PRE_STATE_OUTSIDE_POSTCONDITION("0xC1603", "@pre is only supported in ArcPrePost postconditions."),
+  PRE_STATE_OPERAND_UNSUPPORTED("0xC1604", "@pre requires a mutable primitive or String component field."),
+  OCL_EXPRESSION_OUTSIDE_ARC_PRE_POST("0xC1605", "OCL expressions are only supported in ArcPrePost conditions."),
+  OUTGOING_PORT_IN_PRECONDITION("0xC1606", "Precondition must not reference outgoing port '%s'.");
 
   private final String errorCode;
   private final String errorMsgFormat;

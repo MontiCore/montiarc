@@ -11,6 +11,7 @@ import de.monticore.expressions.commonexpressions.types3.CommonExpressionsCTTIVi
 import de.monticore.expressions.commonexpressions.types3.util.CommonExpressionsLValueRelations;
 import de.monticore.expressions.streamexpressions.types3.StreamExpressionsTypeVisitor;
 import de.monticore.expressions.tupleexpressions.types3.TupleExpressionsCTTIVisitor;
+import de.monticore.ocl.oclexpressions.OCLOCLExpressionsTypeVisitor;
 import de.monticore.ocl.setexpressions.types3.SetExpressionsCTTIVisitor;
 import de.monticore.types.mccollectiontypes.types3.MCCollectionTypesTypeVisitor;
 import de.monticore.types.mcsimplegenerictypes.types3.MCSimpleGenericTypesTypeVisitor;
@@ -40,6 +41,7 @@ public class MontiArcTypeCheck extends VariableArcTypeCheck {
   static BitExpressionsTypeVisitor bitExpressions;
   static MCCollectionTypesTypeVisitor mcCollectionTypes;
   static MCSimpleGenericTypesTypeVisitor mcGenericTypes;
+  static OCLOCLExpressionsTypeVisitor oclExpressions;
   static SetExpressionsCTTIVisitor setExpressions;
   static StreamExpressionsTypeVisitor streamExpressions;
   static TupleExpressionsCTTIVisitor tupleExpressions;
@@ -102,6 +104,7 @@ public class MontiArcTypeCheck extends VariableArcTypeCheck {
     initBitExpressionsTypeVisitor(traverser, type4Ast, ctx4Ast);
     initMCCollectionTypesTypeVisitor(traverser, type4Ast, ctx4Ast);
     initMCSimpleGenericTypesTypeVisitor(traverser, type4Ast, ctx4Ast);
+    initOCLExpressionsTypeVisitor(traverser, type4Ast);
     initSetExpressionsTypeVisitor(traverser, type4Ast, ctx4Ast);
     initStreamExpressionsTypeVisitor(traverser, type4Ast, ctx4Ast);
     initTupleExpressionsTypeVisitor(traverser, type4Ast, ctx4Ast);
@@ -194,6 +197,17 @@ public class MontiArcTypeCheck extends VariableArcTypeCheck {
     traverser.add4SetExpressions(setExpressions);
     traverser.setSetExpressionsHandler(setExpressions);
     Log.trace(() -> "Finish initializing the SetExpressionsType visitor of the type-check delegate", LOG_NAME);
+  }
+
+  protected static void initOCLExpressionsTypeVisitor(@NotNull MontiArcTraverser traverser,
+                                                      @NotNull Type4Ast type4Ast) {
+    Preconditions.checkNotNull(traverser);
+    Preconditions.checkNotNull(type4Ast);
+    Log.trace(() -> "Start initializing the OCLExpressions visitor of the type-check delegate", LOG_NAME);
+    oclExpressions = new OCLOCLExpressionsTypeVisitor();
+    oclExpressions.setType4Ast(type4Ast);
+    traverser.add4OCLExpressions(oclExpressions);
+    Log.trace(() -> "Finish initializing the OCLExpressions visitor of the type-check delegate", LOG_NAME);
   }
 
   protected static void initStreamExpressionsTypeVisitor(@NotNull MontiArcTraverser traverser,

@@ -43,7 +43,7 @@ public class PrePostIsBoolean implements ArcPrePostASTArcPrePostCoCo {
       return;
     }
 
-    if (!SymTypeRelations.isBoolean(conditionType)) {
+    if (!SymTypeRelations.isBoolean(SymTypeRelations.normalize(conditionType))) {
       Log.error(
         PrePostError.CONDITION_EXPRESSION_WRONG_TYPE.format(
           conditionName,

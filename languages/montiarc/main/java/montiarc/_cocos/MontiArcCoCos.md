@@ -166,10 +166,14 @@ variant (`*4Family`), which reports a violation if it occurs in some valid confi
 
 ## PrePost CoCos
 
-| in MA | 4Family     | CoCo(s)           | Language   | Codes            |
-|-------|-------------|-------------------|------------|------------------|
-| ☑     | ☑           | PrePostIsBoolean  | ArcPrePost | 0xC1600          |
-| ☑     | ☑           | TriggerPortExists | ArcPrePost | 0xC1601, 0xC1602 |
+| in MA | 4Family | CoCo(s)                                  | Language   | Codes            |
+|-------|---------|------------------------------------------|------------|------------------|
+| ☑     | ☑       | PrePostIsBoolean                         | ArcPrePost | 0xC1600          |
+| ☑     | ☑       | TriggerPortExists                        | ArcPrePost | 0xC1601, 0xC1602 |
+| ☑     | ☒       | ArcPrePostConditionsAreSideEffectFree    | MontiArc   | 0xC1154          |
+| ☑     | ☒       | ArcPrePostPreStateIsSupported            | MontiArc   | 0xC1603, 0xC1604 |
+| ☑     | ☒       | ArcPrePostOCLExpressionsAreScoped        | MontiArc   | 0xC1605          |
+| ☑     | ☒       | ArcPrePostPreConditionDoesNotReferenceOutputPorts | MontiArc | 0xC1606 |
 
 
 ## Assumption Guarantee CoCos

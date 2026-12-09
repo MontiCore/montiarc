@@ -83,6 +83,10 @@ import static montiarc.util.ModesError.MODE_CONTAINS_PORT_DEFINITION;
 import static montiarc.util.MontiArcError.BREAK_STATEMENT_TARGETS_NO_LOOP;
 import static montiarc.util.MontiArcError.IMPORTED_SYMBOL_MISSING;
 import static montiarc.util.PrePostError.CONDITION_EXPRESSION_WRONG_TYPE;
+import static montiarc.util.PrePostError.OCL_EXPRESSION_OUTSIDE_ARC_PRE_POST;
+import static montiarc.util.PrePostError.OUTGOING_PORT_IN_PRECONDITION;
+import static montiarc.util.PrePostError.PRE_STATE_OPERAND_UNSUPPORTED;
+import static montiarc.util.PrePostError.PRE_STATE_OUTSIDE_POSTCONDITION;
 import static montiarc.util.SCError.CANT_FIND_SOURCE;
 import static montiarc.util.SCError.CANT_FIND_TARGET;
 import static montiarc.util.SCError.DUPLICATE_STATE;
@@ -116,6 +120,8 @@ public class MontiArcEndToEndTest extends MontiArcTestBase {
   private final static String PKG_VARI = "variability";
 
   private final static String PKG_MODES = "modes";
+
+  private final static String PKG_PREPOST = "prepost";
 
   @ParameterizedTest(name = "[{index}] {0}")
   @MethodSource("invalidModelAndErrorProvider")
@@ -181,6 +187,35 @@ public class MontiArcEndToEndTest extends MontiArcTestBase {
 
   protected static Stream<Arguments> invalidModelAndErrorProvider() {
     return Stream.of(
+      arg("OCLExpressionOutsideArcPrePostTest",
+        mpk(PKG_PREPOST, "OCLExpressionOutsideArcPrePost.arc"),
+        fn(ERROR, PKG_PREPOST, "OCLExpressionOutsideArcPrePost.arc", 5, 21, 5, 39,
+          OCL_EXPRESSION_OUTSIDE_ARC_PRE_POST)
+      ),
+      arg("AdvancedOCLExpressionsOutsideArcPrePostTest",
+        mpk(PKG_PREPOST, "AdvancedOCLExpressionsOutsideArcPrePost.arc"),
+        fn(ERROR, PKG_PREPOST, "AdvancedOCLExpressionsOutsideArcPrePost.arc", 5, 18, 5, 31,
+          OCL_EXPRESSION_OUTSIDE_ARC_PRE_POST),
+        fn(ERROR, PKG_PREPOST, "AdvancedOCLExpressionsOutsideArcPrePost.arc", 6, 13, 9, 4,
+          OCL_EXPRESSION_OUTSIDE_ARC_PRE_POST),
+        fn(ERROR, PKG_PREPOST, "AdvancedOCLExpressionsOutsideArcPrePost.arc", 11, 18, 11, 73,
+          OCL_EXPRESSION_OUTSIDE_ARC_PRE_POST)
+      ),
+      arg("SideEffectInArcPrePostTest",
+        mpk(PKG_PREPOST, "SideEffectInArcPrePost.arc"),
+        fn(ERROR, PKG_PREPOST, "SideEffectInArcPrePost.arc", 6, 9, 6, 18,
+          NON_PURE_EXPRESSION, "ArcPrePost conditions")
+      ),
+      arg("NonBooleanArcPrePostTest",
+        mpk(PKG_PREPOST, "NonBooleanArcPrePost.arc"),
+        fn(ERROR, PKG_PREPOST, "NonBooleanArcPrePost.arc", 5, 9, 5, 10,
+          CONDITION_EXPRESSION_WRONG_TYPE, "post condition", "int")
+      ),
+      arg("OutputPortInPreconditionTest",
+        mpk(PKG_PREPOST, "OutputPortInPrecondition.arc"),
+        fn(ERROR, PKG_PREPOST, "OutputPortInPrecondition.arc", 6, 8, 6, 14,
+          OUTGOING_PORT_IN_PRECONDITION, "result")
+      ),
       arg("DuplicateStatesTest1",
         mpk(PKG_AUT, "DuplicateStates1.arc"),
         fn(ERROR, PKG_AUT, "DuplicateStates1.arc", 13, 5, 13, 14, DUPLICATE_STATE, "s2")
@@ -1141,6 +1176,16 @@ public class MontiArcEndToEndTest extends MontiArcTestBase {
 
   protected static Stream<Arguments> invalidModelAndErrorNoVariabilityProvider() {
     return Stream.of(
+      arg("PreStateInPreconditionTest",
+        mpk(PKG_PREPOST, "PreStateInPrecondition.arc"),
+        fn(ERROR, PKG_PREPOST, "PreStateInPrecondition.arc", 6, 8, 6, 18,
+          PRE_STATE_OUTSIDE_POSTCONDITION)
+      ),
+      arg("PreStateOfParameterTest",
+        mpk(PKG_PREPOST, "PreStateOfParameter.arc"),
+        fn(ERROR, PKG_PREPOST, "PreStateOfParameter.arc", 5, 18, 5, 27,
+          PRE_STATE_OPERAND_UNSUPPORTED)
+      ),
       arg("ConstraintSideEffectFreeNoVariabilityTest1",
         mpk(PKG_VARI, "SideEffectInConstraint1.arc"),
         fn(ERROR, PKG_VARI, "SideEffectInConstraint1.arc", 9, 15, 9, 23, NON_PURE_EXPRESSION, "constraints"),
