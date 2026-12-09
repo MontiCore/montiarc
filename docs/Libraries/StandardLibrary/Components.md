@@ -30,6 +30,12 @@
 
     Converts an event stream into a synchronous stream by discarding all events except the last received one.
 
+-   [Buffer<T\>(T initialValue)](https://github.com/MontiCore/montiarc/blob/dev/libraries/montiarc-base/main/montiarc/montiarc/lang/Buffer.arc)
+
+    ---
+
+    Stores the last received value and emits it in every time slice. Emits the initial value until the first value is received.
+
 -   [DynamicTimer](https://github.com/MontiCore/montiarc/blob/dev/libraries/montiarc-base/main/montiarc/montiarc/lang/DynamicTimer.arc)
 
     ---

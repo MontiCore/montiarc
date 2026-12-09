@@ -1,0 +1,19 @@
+/* (c) https://github.com/MontiCore/monticore */
+package building;
+
+classdiagram automations {
+
+  public enum Airflow {
+    AUTO,
+    LOW,
+    MEDIUM,
+    HIGH;
+  }
+
+  public enum Control {
+    OFF,
+    AUTO,
+    COOL,
+    HEAT;
+  }
+}

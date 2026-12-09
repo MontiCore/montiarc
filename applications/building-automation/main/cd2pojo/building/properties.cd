@@ -1,0 +1,13 @@
+/* (c) https://github.com/MontiCore/monticore */
+package building;
+
+classdiagram properties {
+
+  public class Location {
+    + double x;
+    + double y;
+    + double z;
+
+    + static Location at(double x, double y, double z);
+  }
+}

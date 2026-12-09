@@ -1,0 +1,13 @@
+/* (c) https://github.com/MontiCore/monticore */
+package building;
+
+import building.properties.Location;
+
+classdiagram simulation {
+
+  public class Environment {
+    + static Environment from(double ambientTemperature, double roomTemperature);
+    + double getTemperatureAt(Location location);
+
+  }
+}
