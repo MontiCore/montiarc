@@ -158,7 +158,16 @@
       <#list helper.getComponentPorts(comp) as portSymbol>
         <#if portSymbol.isOutgoing()>
           <#if (i > 0 || restricted) && !helper.isPortSourceAtMessageIndex(i, ast, comp, portSymbol) && !helper.isFree(ast, comp, portSymbol)>
+            <#if helper.isSyncPort(portSymbol)>
+      <#-- A synchronous port delivers its message with the tick, not as an event; absent messages are null -->
+              <#if portSymbol.getType().isPrimitive()>
+      S${i} -> Failed;
+              <#else>
+      S${i} -> Failed [port_${comp.getName()}_${portSymbol.getName()} != null];
+              </#if>
+            <#else>
       S${i} -> Failed port_${comp.getName()}_${portSymbol.getName()};
+            </#if>
           <#elseif !helper.isSyncPort(portSymbol)>
       S${i} -> S${i} port_${comp.getName()}_${portSymbol.getName()} / {${comp.getName()}_${portSymbol.getName()} = port_${comp.getName()}_${portSymbol.getName()};}
           </#if>

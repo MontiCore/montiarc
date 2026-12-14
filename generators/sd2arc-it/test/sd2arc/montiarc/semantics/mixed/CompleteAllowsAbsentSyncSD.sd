@@ -1,0 +1,16 @@
+/* (c) https://github.com/MontiCore/monticore */
+package montiarc.semantics.mixed;
+
+import montiarc.types.OnOff;
+import montiarc.mixed.automata.InverterWithSilentStatus;
+
+// complete: a synchronous port without a message (null) in a tick does not interact and may be omitted.
+<<ticks=20>>
+complete sequencediagram CompleteAllowsAbsentSyncSD {
+  inv:InverterWithSilentStatus;
+
+  -> inv.i : trigger OnOff.ON;
+  inv.o -> : OnOff.OFF;
+  -> inv.i : trigger OnOff.OFF;
+  inv.o -> : OnOff.ON;
+}

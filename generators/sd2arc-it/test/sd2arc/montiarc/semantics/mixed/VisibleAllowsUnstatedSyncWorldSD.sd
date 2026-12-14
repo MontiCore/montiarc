@@ -1,0 +1,16 @@
+/* (c) https://github.com/MontiCore/monticore */
+package montiarc.semantics.mixed;
+
+import montiarc.types.OnOff;
+import montiarc.mixed.automata.InverterWithStatus;
+
+// visible: the unstated synchronous port status only sends to the environment and may be omitted.
+<<ticks=20>>
+visible sequencediagram VisibleAllowsUnstatedSyncWorldSD {
+  inv:InverterWithStatus;
+
+  -> inv.i : trigger OnOff.ON;
+  inv.o -> : OnOff.OFF;
+  -> inv.i : trigger OnOff.OFF;
+  inv.o -> : OnOff.ON;
+}

@@ -40,13 +40,20 @@ class ControllerTest {
     sut.port_lift().connect(portLift);
     sut.port_clear().connect(portClear);
 
-    repeat(sut, 8, false, true, false, false, true, false, false, false, true);
-    repeat(sut, 8, false, true, false, false, false, true, false, false, true);
+    // at floor 1, the controller commands the lift upwards
+    repeat(sut, 20, false, true, false, false, true, false, false, false, true);
 
     sut.runToCompletion();
 
-    assertThat(portLift.getObservedValues()).contains(LiftCMD.UP);
-    assertThat(portClear.getObservedValues()).contains(0);
+    assertThat(portLift.getObservedValues()).containsExactly(LiftCMD.UP);
+
+    // at floor 2, the controller stops the lift and clears the request
+    repeat(sut, 5, false, true, false, false, false, true, false, false, true);
+
+    sut.runToCompletion();
+
+    assertThat(portLift.getObservedValues()).containsExactly(LiftCMD.UP, LiftCMD.STOP);
+    assertThat(portClear.getObservedValues()).contains(2);
   }
 
   @Test

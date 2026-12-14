@@ -11,8 +11,8 @@ component Controller {
        sync in Boolean at1, at2, at3, at4,
        sync in Boolean isClosed,
        sync out DoorCMD door,
-       sync out LiftCMD lift,
        sync out Integer clear;
+  port out LiftCMD lift;
 
   Direction direction = Direction.NA;
   int current = 0;
@@ -147,18 +147,20 @@ component Controller {
         clear = 0;
       }
 
+      // continue from the floor the cabin is at, which then commands the
+      // lift towards the target
       state Continue;
 
-      Continue -> Floor1 [target == 1] / {
+      Continue -> Floor1 [current == 1] / {
         clear = 0;
       }
-      Continue -> Floor2 [target == 2] / {
+      Continue -> Floor2 [current == 2] / {
         clear = 0;
       }
-      Continue -> Floor3 [target == 3] / {
+      Continue -> Floor3 [current == 3] / {
         clear = 0;
       }
-      Continue -> Floor4 [target == 4] / {
+      Continue -> Floor4 [current == 4] / {
         clear = 0;
       }
     }

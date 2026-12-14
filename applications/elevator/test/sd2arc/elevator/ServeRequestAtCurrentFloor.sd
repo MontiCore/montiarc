@@ -1,0 +1,40 @@
+/* (c) https://github.com/MontiCore/monticore */
+package elevator;
+
+import elevator.Commands.DoorCMD;
+import elevator.Commands.LiftCMD;
+
+/*
+ * Embedded into the Elevator: a request for the floor the cabin is at makes
+ * the controller stop the lift, open the door, and clear the request, all in
+ * the same step. The delayed door starts opening in the following step.
+ */
+<<montiarc="main/montiarc/elevator/Elevator.arc", ticks=30>>
+sequencediagram ServeRequestAtCurrentFloor {
+  ctrl;
+  lift;
+  door;
+
+  -> ctrl.req1 : trigger true;
+  -> ctrl.req2 : trigger false;
+  -> ctrl.req3 : trigger false;
+  -> ctrl.req4 : trigger false;
+  -> ctrl.at1 : trigger true;
+  -> ctrl.at2 : trigger false;
+  -> ctrl.at3 : trigger false;
+  -> ctrl.at4 : trigger false;
+  -> door.isOpen : trigger false;
+  -> door.isClosed : trigger true;
+  -> door.isObstacle : trigger false;
+
+  ctrl.lift -> lift.cmd : LiftCMD.STOP;
+  Tick {
+    ctrl.door -> door.cmd : DoorCMD.OPEN;
+    ctrl.clear -> : 1;
+    lift.up -> : false;
+    lift.down -> : false;
+  }
+  Tick {
+    door.open -> : true;
+  }
+}

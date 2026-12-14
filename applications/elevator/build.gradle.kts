@@ -4,6 +4,7 @@ plugins {
   id("montiarc.build.java-library")
   id("montiarc-jsim")
   id("cd2pojo")
+  id("sd2arc")
 }
 
 sourceSets {
@@ -13,6 +14,11 @@ sourceSets {
     }
     montiarc {
       setSrcDirs(setOf("$projectDir/main/montiarc"))
+    }
+  }
+  test {
+    sd2arc {
+      setSrcDirs(setOf("$projectDir/test/sd2arc"))
     }
   }
 }

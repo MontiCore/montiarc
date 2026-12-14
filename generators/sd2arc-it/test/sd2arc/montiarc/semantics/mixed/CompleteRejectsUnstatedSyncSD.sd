@@ -1,0 +1,16 @@
+/* (c) https://github.com/MontiCore/monticore */
+package montiarc.semantics.mixed;
+
+import montiarc.types.OnOff;
+import montiarc.mixed.automata.InverterWithStatus;
+
+// complete: the unstated synchronous port status carries a message in every tick between the stated interactions and must reject the run.
+<<ticks=20, exception=java.lang.AssertionError.class>>
+complete sequencediagram CompleteRejectsUnstatedSyncSD {
+  inv:InverterWithStatus;
+
+  -> inv.i : trigger OnOff.ON;
+  inv.o -> : OnOff.OFF;
+  -> inv.i : trigger OnOff.OFF;
+  inv.o -> : OnOff.ON;
+}

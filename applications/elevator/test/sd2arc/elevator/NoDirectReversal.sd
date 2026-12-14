@@ -1,0 +1,36 @@
+/* (c) https://github.com/MontiCore/monticore */
+package elevator;
+
+import elevator.Commands.LiftCMD;
+
+/*
+ * Paper Listing 4: after an UP command, the controller must not command the
+ * lift downwards before stopping it. The triggers are not part of the paper's
+ * listing: they drive the elevator, which starts at floor 1 with a request for
+ * floor 2 and reaches floor 2 after the UP command.
+ */
+<<montiarc="main/montiarc/elevator/Elevator.arc">>
+sequencediagram NoDirectReversal {
+  visible ctrl;
+  lift;
+
+  -> ctrl.req1 : trigger false;
+  -> ctrl.req2 : trigger true;
+  -> ctrl.req3 : trigger false;
+  -> ctrl.req4 : trigger false;
+  -> ctrl.at1 : trigger true;
+  -> ctrl.at2 : trigger false;
+  -> ctrl.at3 : trigger false;
+  -> ctrl.at4 : trigger false;
+  -> door.isOpen : trigger false;
+  -> door.isClosed : trigger true;
+  -> door.isObstacle : trigger false;
+
+  ctrl.lift -> lift.cmd : LiftCMD.UP;
+
+  -> ctrl.at1 : trigger false;
+  -> ctrl.at2 : trigger true;
+
+  ctrl.lift -> lift.cmd : ...;
+  assert lift.cmd != LiftCMD.DOWN;
+}

@@ -1,0 +1,38 @@
+/* (c) https://github.com/MontiCore/monticore */
+package elevator;
+
+import elevator.Commands.LiftCMD;
+
+/*
+ * Embedded into the Elevator: if the cabin is not at the first floor once the
+ * door is closed, the controller commands the lift downwards, and the lift
+ * moves down from then on.
+ */
+<<montiarc="main/montiarc/elevator/Elevator.arc", ticks=30>>
+sequencediagram HomingDown {
+  ctrl;
+  lift;
+  door;
+
+  -> ctrl.req1 : trigger false;
+  -> ctrl.req2 : trigger false;
+  -> ctrl.req3 : trigger false;
+  -> ctrl.req4 : trigger false;
+  -> ctrl.at1 : trigger false;
+  -> ctrl.at2 : trigger true;
+  -> ctrl.at3 : trigger false;
+  -> ctrl.at4 : trigger false;
+  -> door.isOpen : trigger false;
+  -> door.isClosed : trigger true;
+  -> door.isObstacle : trigger false;
+
+  ctrl.lift -> lift.cmd : LiftCMD.DOWN;
+  Tick {
+    lift.up -> : false;
+    lift.down -> : true;
+  }
+  Tick {
+    lift.up -> : false;
+    lift.down -> : true;
+  }
+}
