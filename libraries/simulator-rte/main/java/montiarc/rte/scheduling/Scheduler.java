@@ -4,6 +4,8 @@ package montiarc.rte.scheduling;
 import montiarc.rte.component.SimComponent;
 import montiarc.rte.port.InPort;
 
+import java.time.LocalDateTime;
+
 public interface Scheduler {
 
   void register(SimComponent c);
@@ -17,6 +19,8 @@ public interface Scheduler {
 
   void runToCompletion(SimComponent component, long simulatedTickLength);
 
+  void runToCompletion(SimComponent component, long simulatedTickLength, LocalDateTime startDateTime);
+
   /**
    * Run the simulation indefinitely
    *
@@ -25,5 +29,10 @@ public interface Scheduler {
    */
   void runIndefinitely(SimComponent component, long simulationTickLength, long simulatedTickLength);
 
+  void runIndefinitely(SimComponent component, long simulationTickLength, long simulatedTickLength,
+                       LocalDateTime startDateTime);
+
   void runTicks(SimComponent component, long ticks, long simulatedTickLength);
+
+  void runTicks(SimComponent component, long ticks, long simulatedTickLength, LocalDateTime startDateTime);
 }

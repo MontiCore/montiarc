@@ -14,6 +14,19 @@ classdiagram lang {
   public class Simulation {
     public static void stop();
     public static Duration getTickLength();
+    public static DateTime getCurrentDateTime();
+  }
+
+  public class DateTime {
+    protected DateTime();
+
+    public int getYear();
+    public int getMonth();
+    public int getDayOfMonth();
+    public int getHour();
+    public int getMinute();
+    public int getSecond();
+    public int getNanosecond();
   }
 
   public class Timer {

@@ -15,4 +15,12 @@ public class Simulation extends SimulationTOP {
   public static Duration getTickLength() {
     return Duration.ofMilliseconds(montiarc.rte.Simulation.nanosecondsPerTick / 1000000);
   }
+
+  /**
+   * Returns the current date and time in the simulation world.
+   */
+  public static DateTime getCurrentDateTime() {
+    return new DateTime(montiarc.rte.Simulation.getCurrentDateTime());
+  }
+
 }

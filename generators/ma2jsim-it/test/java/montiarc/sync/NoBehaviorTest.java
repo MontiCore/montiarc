@@ -2,16 +2,20 @@
 package montiarc.sync;
 
 import com.google.common.base.Preconditions;
+import montiarc.lang.DateTime;
+import montiarc.lang.Simulation;
 import montiarc.rte.msg.Message;
 import montiarc.rte.port.PortObserver;
 import montiarc.rte.tests.JSimTest;
 import montiarc.types.OnOff;
 import org.assertj.core.api.Assertions;
 import org.codehaus.commons.nullanalysis.NotNull;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -20,6 +24,21 @@ import static montiarc.rte.msg.MessageFactory.tk;
 
 @JSimTest
 class NoBehaviorTest {
+
+  @Test
+  void shouldTrackCurrentDateTimeAcrossTicks() {
+    NoBehaviorComp sut = new NoBehaviorCompBuilder().setName("sut").build();
+    LocalDateTime startDateTime = LocalDateTime.of(2026, 12, 6, 14, 0);
+
+    sut.run(10, 60_000_000_000L, startDateTime);
+
+    DateTime currentDateTime = Simulation.getCurrentDateTime();
+    Assertions.assertThat(currentDateTime.getYear()).isEqualTo(2026);
+    Assertions.assertThat(currentDateTime.getMonth()).isEqualTo(12);
+    Assertions.assertThat(currentDateTime.getDayOfMonth()).isEqualTo(6);
+    Assertions.assertThat(currentDateTime.getHour()).isEqualTo(14);
+    Assertions.assertThat(currentDateTime.getMinute()).isEqualTo(10);
+  }
 
   /**
    * @param input    the input stream on port i

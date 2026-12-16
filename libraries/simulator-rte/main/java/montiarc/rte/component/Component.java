@@ -5,6 +5,7 @@ import montiarc.rte.port.InPort;
 import montiarc.rte.port.OutPort;
 import montiarc.rte.port.Port;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -28,6 +29,14 @@ public interface Component {
   void runToCompletion(long simulatedTickLength);
 
   /**
+   * Simulates this component for as long as there are messages on inputs.
+   *
+   * @param simulatedTickLength The simulated time between ticks in nanoseconds.
+   * @param startDateTime       The initial date and time in the simulation world.
+   */
+  void runToCompletion(long simulatedTickLength, LocalDateTime startDateTime);
+
+  /**
    * Simulates this component for the specified duration
    *
    * @param ticks The number of ticks to run the simulation for.
@@ -45,6 +54,15 @@ public interface Component {
   void run(long ticks, long simulatedTickLength);
 
   /**
+   * Simulates this component for the specified duration.
+   *
+   * @param ticks               The number of ticks to run the simulation for.
+   * @param simulatedTickLength The simulated time between ticks in nanoseconds.
+   * @param startDateTime       The initial date and time in the simulation world.
+   */
+  void run(long ticks, long simulatedTickLength, LocalDateTime startDateTime);
+
+  /**
    * Simulates this component indefinitely
    *
    * @param simulationTickLength The actual length between ticks in nanoseconds
@@ -60,6 +78,16 @@ public interface Component {
    * @param simulatedTickLength  The simulated time between ticks in nanoseconds.
    */
   void runIndefinitely(long simulationTickLength, long simulatedTickLength);
+
+  /**
+   * Simulates this component indefinitely.
+   *
+   * @param simulationTickLength The actual time between ticks in nanoseconds.
+   * @param simulatedTickLength  The simulated time between ticks in nanoseconds.
+   * @param startDateTime        The initial date and time in the simulation world.
+   */
+  void runIndefinitely(long simulationTickLength, long simulatedTickLength,
+                       LocalDateTime startDateTime);
 
   /**
    * @return All incoming ports of this component

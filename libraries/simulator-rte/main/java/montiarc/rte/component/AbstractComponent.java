@@ -13,6 +13,7 @@ import montiarc.rte.port.InPort;
 import montiarc.rte.port.OutPort;
 import montiarc.rte.scheduling.Scheduler;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -92,13 +93,29 @@ public abstract class AbstractComponent<I, B extends Behavior<I>>
   }
 
   @Override
+  public void runToCompletion(long simulatedTickLength, LocalDateTime startDateTime) {
+    this.scheduler.runToCompletion(this, simulatedTickLength, startDateTime);
+  }
+
+  @Override
   public void run(long ticks, long simulatedTickLength) {
     this.scheduler.runTicks(this, ticks, simulatedTickLength);
   }
 
   @Override
+  public void run(long ticks, long simulatedTickLength, LocalDateTime startDateTime) {
+    this.scheduler.runTicks(this, ticks, simulatedTickLength, startDateTime);
+  }
+
+  @Override
   public void runIndefinitely(long simulationTickLength, long simulatedTickLength) {
     this.scheduler.runIndefinitely(this, simulationTickLength, simulatedTickLength);
+  }
+
+  @Override
+  public void runIndefinitely(long simulationTickLength, long simulatedTickLength,
+                              LocalDateTime startDateTime) {
+    this.scheduler.runIndefinitely(this, simulationTickLength, simulatedTickLength, startDateTime);
   }
 
   @Override

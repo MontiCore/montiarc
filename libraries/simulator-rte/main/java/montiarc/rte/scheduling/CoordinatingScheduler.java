@@ -9,6 +9,7 @@ import montiarc.rte.oracle.Oracle;
 import montiarc.rte.oracle.OracleFactory;
 import montiarc.rte.port.InPort;
 
+import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -74,17 +75,34 @@ public class CoordinatingScheduler implements Scheduler {
 
   @Override
   public void runToCompletion(SimComponent component, long simulatedTickLength) {
-    run(component, true, Long.MIN_VALUE, 0, simulatedTickLength);
+    runToCompletion(component, simulatedTickLength, LocalDateTime.now());
+  }
+
+  @Override
+  public void runToCompletion(SimComponent component, long simulatedTickLength, LocalDateTime startDateTime) {
+    run(component, true, Long.MIN_VALUE, 0, simulatedTickLength, startDateTime);
   }
 
   @Override
   public void runIndefinitely(SimComponent component, long simulationTickLength, long simulatedTickLength) {
-    run(component, false, Long.MIN_VALUE, simulationTickLength, simulatedTickLength);
+    runIndefinitely(component, simulationTickLength, simulatedTickLength, LocalDateTime.now());
+  }
+
+  @Override
+  public void runIndefinitely(SimComponent component, long simulationTickLength, long simulatedTickLength,
+                              LocalDateTime startDateTime) {
+    run(component, false, Long.MIN_VALUE, simulationTickLength, simulatedTickLength, startDateTime);
   }
 
   @Override
   public void runTicks(SimComponent component, long ticks, long simulatedTickLength) {
-    run(component, false, ticks, 0, simulatedTickLength);
+    runTicks(component, ticks, simulatedTickLength, LocalDateTime.now());
+  }
+
+  @Override
+  public void runTicks(SimComponent component, long ticks, long simulatedTickLength,
+                       LocalDateTime startDateTime) {
+    run(component, false, ticks, 0, simulatedTickLength, startDateTime);
   }
 
   /**
@@ -106,13 +124,27 @@ public class CoordinatingScheduler implements Scheduler {
                   long ticks,
                   long simulationTickLength,
                   long simulatedTickLength) {
+    run(component, runToCompletion, ticks, simulationTickLength, simulatedTickLength, LocalDateTime.now());
+  }
+
+  /**
+   * Runs a simulation with an explicitly configured initial date and time.
+   *
+   * @param startDateTime The initial date and time in the simulation world.
+   */
+  public void run(SimComponent component,
+                  boolean runToCompletion,
+                  long ticks,
+                  long simulationTickLength,
+                  long simulatedTickLength,
+                  LocalDateTime startDateTime) {
     if (!compToScheduler.containsKey(component)) {
       throw new IllegalArgumentException("Component not registered");
     }
 
     requestedToStop = false;
     Simulation.coordinatingScheduler = this;
-    Simulation.nanosecondsPerTick = simulatedTickLength <= 0 ? simulationTickLength : simulatedTickLength;
+    Simulation.initializeTime(startDateTime, simulatedTickLength, simulationTickLength);
     ComponentScheduler scheduler = compToScheduler.get(component);
 
     if (!this.isReadyToExecute() && (ticks > 0 || ticks == Long.MIN_VALUE)) {
@@ -120,7 +152,7 @@ public class CoordinatingScheduler implements Scheduler {
       if (!runToCompletion) {
         scheduler.triggerComponentInPorts();
       }
-      Simulation.ticks++;
+      Simulation.advanceTick();
       Log.info("--- Tick " + Simulation.ticks + " ---", "Scheduler");
       if (ticks != Long.MIN_VALUE) {
         ticks--;
@@ -148,7 +180,7 @@ public class CoordinatingScheduler implements Scheduler {
             scheduler.triggerComponentInPorts();
           }
           tickTriggered = true;
-          Simulation.ticks++;
+          Simulation.advanceTick();
           Log.info("--- Tick " + Simulation.ticks + " ---", "Scheduler");
           if (ticks != Long.MIN_VALUE) {
             ticks--;
