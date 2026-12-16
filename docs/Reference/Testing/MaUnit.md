@@ -196,11 +196,15 @@ outgoing port called `out`. All components lie in the `montiarc.maunit.api` pack
   A component with a single input port, of type T called `actual`, that asserts 
   the stream of incoming messages is equal to expected synchronous stream.
   It also fails the test if more messages are received than what was expected.
-- **`AssertEqualsUntimed<T>(UntimedStream<T> expected)`**
+- **`AssertEqualsUntimed<T>(UntimedStream<T> expected, String message = "", Optional<int> ticks = Optional.empty())`**
   A component with a single input port of type T called actual, that asserts 
   the stream of incoming messages is equal to expected while ignoring ticks in 
   the stream. 
   It fails the test if more messages are received than what was expected.
+  By default, missing messages are not detected. 
+  If `ticks` is set, e.g., `AssertEqualsUntimed<int> a(Untimed<int><1, 2>, ticks=Optional.of(5))`, 
+  the test also fails if not all expected messages are received within that number of ticks. 
+  The value must not exceed the number of ticks the test runs for, otherwise it has no effect.
 - **`AssertEqualsTimed<T>(EventStream<T> expected)`**
   Like the `AssertEqualsUntimed`, this is a component with a single input port 
   T actual. 

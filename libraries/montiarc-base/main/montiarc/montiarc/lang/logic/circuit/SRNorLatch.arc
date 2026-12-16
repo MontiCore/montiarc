@@ -23,7 +23,7 @@ component SRNorLatch {
   norS.q -> q0;
   norR.q -> q1;
 
-  TSDelay<Boolean> delayS(false), delayR(false);
+  TSDelay<boolean> delayS(false), delayR(false);
 
   norS.q -> delayS.i;
   norR.q -> delayR.i;

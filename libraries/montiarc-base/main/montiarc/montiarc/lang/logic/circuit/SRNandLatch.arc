@@ -23,7 +23,7 @@ component SRNandLatch {
   nandS.q -> q0;
   nandR.q -> q1;
 
-  TSDelay<Boolean> delayS(false), delayR(false);
+  TSDelay<boolean> delayS(false), delayR(false);
 
   nandS.q -> delayS.i;
   nandR.q -> delayR.i;

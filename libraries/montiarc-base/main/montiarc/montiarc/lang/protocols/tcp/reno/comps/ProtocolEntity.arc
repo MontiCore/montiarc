@@ -1,0 +1,40 @@
+/* (c) https://github.com/MontiCore/monticore */
+package montiarc.lang.protocols.tcp.reno.comps;
+
+import montiarc.lang.protocols.tcp.PDU;
+import montiarc.lang.protocols.tcp.ServicePrimitive;
+import montiarc.lang.protocols.tcp.comps.TimeoutTrigger;
+import montiarc.lang.Delay;
+
+/**
+ * This component represents the protocol entity of the Reno protocol.
+ * It is responsible for sending and receiving PDUs.
+ *
+ * @param <K> The type of the messages to send.
+ * @param <V> The type of the received messages.
+ * @param initSsthresh The initial slow start threshold value.
+ * @param rwnd The receiver window size.
+ * @param rtt The round trip time in ticks.
+ */
+component ProtocolEntity<K, V>(int initSsthresh, int rwnd, int rtt) {
+  port in ServicePrimitive<K> command;
+  port in PDU<V> pduIn;
+  port out ServicePrimitive<V> response;
+  port out PDU<K> pduOut;
+
+  // subcomponents
+  Delay<ServicePrimitive<V>> delay1;
+  Delay<int> delay2;
+  TimeoutTrigger trigger(rtt);
+  SenderReceiver<K, V> senderReceiver(initSsthresh, rwnd);
+  // connectors
+  senderReceiver.sentSeq -> trigger.sentSeq;
+  senderReceiver.ackedSeqNum -> trigger.ackedSeqNum;
+  trigger.timeoutSeq -> delay2.i;
+  delay2.o -> senderReceiver.timeoutSignal;
+  command -> senderReceiver.command;
+  pduIn -> senderReceiver.pduIn;
+  senderReceiver.response -> delay1.i;
+  delay1.o -> response;
+  senderReceiver.pduOut -> pduOut;
+}

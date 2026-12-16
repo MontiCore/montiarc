@@ -1,0 +1,51 @@
+/* (c) https://github.com/MontiCore/monticore */
+package montiarc.lang.protocols;
+
+import java.util.Optional;
+
+classdiagram tcp {
+
+  /* Protocol Data Unit(PDU) is exchanged between protocol entities
+   * Optional data will only be present if the PDU has type DATATRANSFER
+   * Optional seq will only be present if the PDU has type DATATRANSFER and ACKNOWLEDGEMENT
+   */
+  public class PDU<T> {
+    + PDUType pduType;
+    + Optional<T> data;
+    + Optional<Integer> seq;
+  }
+
+  public enum PDUType {
+    SYN,
+    SYNACK,
+    DT,
+    ACK,
+    FIN,
+    FINACK;
+  }
+
+  /* Service Primitive(SP) is exchanged between protocol entities and the service unit
+   * Optional data will only be present if the SP has type DT_REQ or DT_IND
+   */
+  public class ServicePrimitive<T> {
+    + SpType spType;
+    + Optional<T> data;
+  }
+
+  public enum SpType {
+    CON_REQ,
+    CON_IND,
+    CON_RSP,
+    CON_CONF,
+    DT_REQ,
+    DT_IND,
+    DIS_REQ,
+    DIS_IND;
+  }
+
+  public class SentData {
+    + int seq;
+    + int tickCount;
+  }
+
+}

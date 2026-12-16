@@ -140,6 +140,13 @@ html {
   transition: background-color 0.2s;
 }
 
+/* The version selector's dropdown has a white background: undo the white text color
+   inherited from the header, and use a hover color that is readable on white. */
+.md-header .md-version__list {
+  --md-default-fg-color: rgb(0 0 0 / 0.87);
+  --md-accent-fg-color: var(--rwth-blau);
+}
+
 html[data-scrolled] .md-header {
   --header-bg: color-mix(in srgb, var(--rwth-blau) 60%, transparent);
   /* Flatten what shines through (low contrast), then tint it blue, so white content

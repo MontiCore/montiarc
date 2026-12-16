@@ -104,7 +104,8 @@ nav = [
       { "Functions" = "Libraries/StandardLibrary/TypesAndFunctions.md" }
     ] },
     { "Public Libraries" = [
-      { "Public Libraries" = "Libraries/PublicLibraries/index.md" }
+      { "Public Libraries" = "Libraries/PublicLibraries/index.md" },
+      { "Building Automation" = "Libraries/PublicLibraries/BuildingAutomation.md" }
     ] }
   ] },
   { "FAQ" = "FAQ/index.md" },

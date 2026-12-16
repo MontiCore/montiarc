@@ -15,6 +15,11 @@ sourceSets {
       setSrcDirs(setOf("$projectDir/main/montiarc"))
     }
   }
+  test {
+    montiarc {
+      setSrcDirs(setOf("$projectDir/test/montiarc"))
+    }
+  }
 }
 
 dependencies {
@@ -22,12 +27,4 @@ dependencies {
   implementation(libs.janino)
   implementation(seLibs.se.commons.logging)
   implementation(seLibs.se.commons.utilities)
-}
-
-tasks.compileCd2pojo {
-  useClass2Mc.set(true)
-}
-
-tasks.compileMontiarc {
-  useClass2Mc.set(true)
 }

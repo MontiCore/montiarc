@@ -1,7 +1,7 @@
 /* (c) https://github.com/MontiCore/monticore */
 package building.automations;
 
-import library.controller.PIDController;
+import building.controller.PIDController;
 
 component RoomHeatingControl {
 
@@ -14,11 +14,11 @@ component RoomHeatingControl {
 
   // Subcomponents for control logic
   PIDController pid;
-  Buffer<double> setpointBuffer(21.0);
+  Hold<double> setpointHold(21.0);
 
-  tSetRoom -> setpointBuffer.set;
+  tSetRoom -> setpointHold.set;
 
   tRoom -> pid.variable;
-  setpointBuffer.value -> pid.setpoint;
+  setpointHold.value -> pid.setpoint;
   pid.output -> heatingControl;
 }

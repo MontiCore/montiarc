@@ -9,7 +9,7 @@ import building.automations.RoomHeatingControl;
 import montiarc.maunit.api.Emit;
 import building.properties.Location;
 
-component DeploySimulation {
+<<deploy>> component DeploySimulation {
   SimulationEnvironment env;
   RoomHeatingControl control;
   Coil coil;

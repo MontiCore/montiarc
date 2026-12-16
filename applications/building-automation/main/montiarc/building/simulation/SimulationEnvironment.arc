@@ -40,7 +40,7 @@ component SimulationEnvironment(double minAmbientTemperature = -5.0, double maxA
 
   <<delayed>> compute {
     // dt in seconds
-    double dt = Simulation.nanosecondsPerTick / 1000000000;
+    double dt = Simulation.getTickLength().getInMilliseconds() / 1000.0;
 
     heaterTemperature = heaterTemperature +
             dt * (heaterHeatTransferCoefficient * (roomTemperature - heaterTemperature) +
@@ -52,7 +52,7 @@ component SimulationEnvironment(double minAmbientTemperature = -5.0, double maxA
                     heaterHeatTransferCoefficient * (heaterTemperature - roomTemperature)) / roomHeatCapacity;
 
     // Update ambient temperature (day/night cycle)
-    ambientTemperature = -(maxAmbientTemperature - minAmbientTemperature) / 2.0 *
+    ambientTemperature = -((maxAmbientTemperature - minAmbientTemperature) / 2.0) *
             Math.cos(2 * Math.PI * t / (24 * 60 * 60)) +
             minAmbientTemperature + (maxAmbientTemperature - minAmbientTemperature) / 2.0;
 

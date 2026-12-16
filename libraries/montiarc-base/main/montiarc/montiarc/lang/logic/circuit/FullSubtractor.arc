@@ -27,8 +27,8 @@ component FullSubtractor {
 
   HalfSubtractor hs1;
 
-  boIn -> hs1.a;
-  hs0.diff -> hs1.b;
+  boIn -> hs1.b;
+  hs0.diff -> hs1.a;
   hs1.diff -> diff;
 
   Or or;

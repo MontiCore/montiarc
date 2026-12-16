@@ -1,0 +1,45 @@
+/* (c) https://github.com/MontiCore/monticore */
+package montiarc.lang;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+
+classdiagram storage {
+
+  public class MapItem<K, V> {
+    + K key;
+    + V value;
+  }
+
+  public class StorageList<T> {
+    + List<T> list;
+    + int size;
+}
+
+  public class StorageSet<T> {
+    + Set<T> set;
+    + int size;
+  }
+
+  public class DelayedItem<T> {
+    + T item;
+    + int delayCount;
+  }
+
+  public class RetrieveCommand {
+    + RetrieveType retrieveType;
+    + Optional<Integer> index;
+  }
+
+  public enum RetrieveType {
+    ITEM,
+    LIST;
+  }
+
+  public class RetrieveResult<T> {
+    + Optional<T> item;
+    + Optional<List<T>> itemList;
+  }
+
+}
