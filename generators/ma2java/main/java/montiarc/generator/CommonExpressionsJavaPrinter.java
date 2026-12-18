@@ -40,7 +40,7 @@ public class CommonExpressionsJavaPrinter extends CommonExpressionsPrettyPrinter
       this.getPrinter().print("new ");
       // We call constructors in the name space of the respective type (e.g., Object.Object()).
       // But Java uses new instead, so we have to strip this qualification.
-      // See https://git.rwth-aachen.de/monticore/montiarc/core/-/merge_requests/677
+      // See https://gitlab.git.nrw/monticore/montiarc/core/-/merge_requests/677
       if (node.getExpression() instanceof ASTFieldAccessExpression fieldAccess) {
         fieldAccess.getExpression().accept(getTraverser());
       }

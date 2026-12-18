@@ -275,7 +275,7 @@ public class MontiArcResolvingTest extends MontiArcTestBase {
   }
 
   @Test
-  @Disabled("see https://git.rwth-aachen.de/monticore/monticore/-/issues/3241")
+  @Disabled("see https://gitlab.git.nrw/monticore/monticore/-/issues/3241")
   public void shouldResolvePort2Variable3() {
     // Given
     IMontiArcScope scope = MontiArcMill.scope();
@@ -327,7 +327,7 @@ public class MontiArcResolvingTest extends MontiArcTestBase {
   }
 
   @Test
-  @Disabled("see https://git.rwth-aachen.de/monticore/monticore/-/issues/3241")
+  @Disabled("see https://gitlab.git.nrw/monticore/monticore/-/issues/3241")
   public void shouldResolvePort2Variable5() {
     // Given
     IMontiArcScope scope = MontiArcMill.scope();

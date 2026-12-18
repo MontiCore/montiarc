@@ -271,7 +271,7 @@ public class ArcBasisResolvingTest extends ArcBasisTestBase {
   }
 
   @Test
-  @Disabled("see https://git.rwth-aachen.de/monticore/monticore/-/issues/3241")
+  @Disabled("see https://gitlab.git.nrw/monticore/monticore/-/issues/3241")
   public void shouldResolvePort2Variable3() {
     // Given
     IArcBasisScope scope = ArcBasisMill.scope();
@@ -323,7 +323,7 @@ public class ArcBasisResolvingTest extends ArcBasisTestBase {
   }
 
   @Test
-  @Disabled("see https://git.rwth-aachen.de/monticore/monticore/-/issues/3241")
+  @Disabled("see https://gitlab.git.nrw/monticore/monticore/-/issues/3241")
   public void shouldResolvePort2Variable5() {
     // Given
     IArcBasisScope scope = ArcBasisMill.scope();
