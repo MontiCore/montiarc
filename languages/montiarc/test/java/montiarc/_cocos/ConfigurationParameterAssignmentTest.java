@@ -27,7 +27,6 @@ import static montiarc.util.ArcError.KEY_NOT_UNIQUE;
 import static montiarc.util.ArcError.TOO_FEW_ARGUMENTS;
 import static montiarc.util.ArcError.TOO_MANY_ARGUMENTS;
 import static montiarc.util.ArcError.COMP_ARG_TYPE_MISMATCH;
-import static montiarc.util.MCError.TARGET_TYPE_MISMATCH;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
@@ -622,7 +621,7 @@ class ConfigurationParameterAssignmentTest extends MontiArcTestBase {
           component InvalidComp14 {
             a.b.C c (java.lang.Integer.Integer(1));
           }""",
-        TARGET_TYPE_MISMATCH
+        COMP_ARG_TYPE_MISMATCH
       ),
       // first of two mandatory arguments type mismatch
       arg("""
@@ -727,7 +726,7 @@ class ConfigurationParameterAssignmentTest extends MontiArcTestBase {
           component InvalidComp29 {
             a.b.G g (p2 = java.lang.String.String(), p1 = 1);
           }""",
-        TARGET_TYPE_MISMATCH, COMP_ARG_TYPE_MISMATCH
+        COMP_ARG_TYPE_MISMATCH, COMP_ARG_TYPE_MISMATCH
       ),
       // missing all three mandatory arguments
       arg("""

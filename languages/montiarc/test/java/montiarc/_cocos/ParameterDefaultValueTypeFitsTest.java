@@ -19,7 +19,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 import java.util.stream.Stream;
 
 import static montiarc.util.ArcError.PARAM_DEFAULT_TYPE_MISMATCH;
-import static montiarc.util.MCError.TARGET_TYPE_MISMATCH;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
@@ -108,9 +107,9 @@ class ParameterDefaultValueTypeFitsTest extends MontiArcTestBase {
       arg("component InvalidComp4(int p1 = true, int p2 = false) { }",
         PARAM_DEFAULT_TYPE_MISMATCH,
         PARAM_DEFAULT_TYPE_MISMATCH),
-      // Integer parameter with an incompatible String default value (general type mismatch)
+      // Integer parameter with an incompatible String default value
       arg("component InvalidComp5(java.lang.Integer p = java.lang.String.String()) { }",
-        TARGET_TYPE_MISMATCH),
+        PARAM_DEFAULT_TYPE_MISMATCH),
       // Integer parameter with a mismatching double literal default value
       arg("component InvalidComp6(java.lang.Integer p = 5.0) { }",
         PARAM_DEFAULT_TYPE_MISMATCH),
@@ -120,9 +119,9 @@ class ParameterDefaultValueTypeFitsTest extends MontiArcTestBase {
       // unbound generic type parameter with a mismatching int literal default value
       arg("component InvalidComp8<T>(T p = 1) { }",
         PARAM_DEFAULT_TYPE_MISMATCH),
-      // unbound generic type parameter with an incompatible Integer default value (general type mismatch)
+      // unbound generic type parameter with an incompatible Integer default value
       arg("component InvalidComp9<T>(T p = java.lang.Integer.Integer(1)) { }",
-        TARGET_TYPE_MISMATCH)
+        PARAM_DEFAULT_TYPE_MISMATCH)
     );
   }
 }
